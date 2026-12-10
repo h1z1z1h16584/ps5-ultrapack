@@ -78,6 +78,15 @@ rm -f "dist/${TGZ}" "dist/${TGZ}.sha256"
 tar -C dist -czf "dist/${TGZ}" "PS5 UltraPack"
 (cd dist && sha256sum "${TGZ}" > "${TGZ}.sha256")
 
+# .deb package (needs dpkg-deb, present on Ubuntu/Debian and in GitHub Codespaces)
+if command -v dpkg-deb >/dev/null; then
+    ./packaging/linux/build_deb.sh
+fi
+
+# .deb package (needs dpkg-deb, present on Ubuntu/Debian and in GitHub Codespaces)
+if command -v dpkg-deb >/dev/null; then
+    ./packaging/linux/build_deb.sh
+fi
 echo "Built: ${APP}"
 echo "Release: dist/${TGZ}"
 cat "dist/${TGZ}.sha256"
